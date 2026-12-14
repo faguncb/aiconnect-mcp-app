@@ -22,10 +22,10 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-To check the lesson search, the calculator, and the practice checker without starting the site:
+To run the unit tests and the MCP integration tests:
 
 ```bash
-npm run check
+npm test
 ```
 
 To run a production build:
