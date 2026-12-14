@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { calculateQuantity } from "@/curriculum/calculate";
+import type { FormulaId } from "@/curriculum/types";
 
 describe("calculateQuantity", () => {
   it("computes work, weight, kinetic energy, potential energy, force, and power", () => {
@@ -32,5 +33,26 @@ describe("calculateQuantity", () => {
     expect(() => calculateQuantity({})).toThrow(/formula/);
     expect(() => calculateQuantity({ formula: "work", forceN: 10 })).toThrow(/distanceM/);
     expect(() => calculateQuantity({ formula: "integer_power", base: 1.5, exponent: 2 })).toThrow(/whole-number/);
+  });
+
+  it("names every other missing input, including a number that is not finite", () => {
+    expect(() => calculateQuantity({ formula: "weight" })).toThrow("weight needs massKg.");
+    expect(() => calculateQuantity({ formula: "weight", massKg: Number.NaN })).toThrow("weight needs massKg.");
+    expect(() => calculateQuantity({ formula: "force", massKg: 2 })).toThrow("force needs accelerationMps2.");
+    expect(() => calculateQuantity({ formula: "kinetic_energy", massKg: 2 })).toThrow("kinetic_energy needs speedMps.");
+    expect(() => calculateQuantity({ formula: "gravitational_potential_energy", massKg: 2 })).toThrow(
+      "gravitational_potential_energy needs heightM.",
+    );
+    expect(() => calculateQuantity({ formula: "power", timeS: 4 })).toThrow("power needs workJ.");
+    expect(() => calculateQuantity({ formula: "integer_power", base: 2 })).toThrow("integer_power needs exponent.");
+    expect(() => calculateQuantity({ formula: "integer_power", base: 2, exponent: 1.5 })).toThrow(/whole-number/);
+    expect(() => calculateQuantity({ formula: "area" as FormulaId })).toThrow(/not on Bright Desk/);
+  });
+
+  it("refuses a result that is too large to show", () => {
+    expect(() => calculateQuantity({ formula: "work", forceN: 1_000_000_000, distanceM: 1_000_000 })).toThrow(
+      /too large/,
+    );
+    expect(() => calculateQuantity({ formula: "integer_power", base: 100, exponent: 8 })).toThrow(/too large/);
   });
 });

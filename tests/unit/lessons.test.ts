@@ -74,8 +74,19 @@ describe("searchLessons", () => {
   });
 
   it("rejects a grade or a limit outside the published range", () => {
-    expect(() => runSearch({ grade: 4 })).toThrow(/grade/);
-    expect(() => runSearch({ limit: MAX_RESULTS + 1 })).toThrow(/limit/);
+    expect(() => runSearch({ grade: 4 })).toThrow(/whole number from 5 to 8/);
+    expect(() => runSearch({ grade: 9 })).toThrow(/whole number from 5 to 8/);
+    expect(() => runSearch({ grade: 5.5 })).toThrow(/whole number from 5 to 8/);
+    expect(() => runSearch({ limit: 0 })).toThrow(/whole number from 1 to 6/);
+    expect(() => runSearch({ limit: 1.2 })).toThrow(/whole number from 1 to 6/);
+    expect(() => runSearch({ limit: MAX_RESULTS + 1 })).toThrow(/whole number from 1 to 6/);
+  });
+
+  it("returns nothing when the subject or the topic does not match", () => {
+    expect(runSearch({ text: "newton", subject: "mathematics" })).toEqual([]);
+    expect(runSearch({ text: "newton photosynthesis" })).toEqual([]);
+    expect(lessonsForTopic("no-such-topic")).toEqual([]);
+    expect(lessonsForTopic("work-force-energy", 3)).toEqual([]);
   });
 });
 
@@ -84,7 +95,13 @@ describe("checkPractice", () => {
     const work = lessonBySlug("what-is-work");
     expect(work).toBeDefined();
     expect(checkPractice(work!, "ten-metres", "60 joules").correct).toBe(true);
-    expect(checkPractice(work!, "still-wall", "50 J").correct).toBe(false);
+    const wrong = checkPractice(work!, "still-wall", "50 J");
+    expect(wrong.correct).toBe(false);
+    expect(wrong.given).toBe("50 J");
+    expect(wrong.note).toBe("Not yet. A useful next step: Work needs a distance. The distance here is zero.");
+    const blank = checkPractice(work!, "still-wall", "   ");
+    expect(blank.correct).toBe(false);
+    expect(blank.given).toBe("");
     expect(runPracticeCheck("what-is-a-power", "minus-square", "-16").correct).toBe(true);
   });
 

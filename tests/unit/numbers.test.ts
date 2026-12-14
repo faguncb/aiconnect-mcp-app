@@ -10,6 +10,8 @@ describe("roundNice", () => {
 
   it("rejects a result that is not a finite number", () => {
     expect(() => roundNice(Number.POSITIVE_INFINITY)).toThrow(/finite/);
+    expect(() => roundNice(Number.NaN)).toThrow(/finite/);
+    expect(() => formatNumber(Number.NaN)).toThrow(/finite/);
   });
 });
 
@@ -31,5 +33,10 @@ describe("answersMatch", () => {
   it("rejects a blank answer and a different number", () => {
     expect(answersMatch("   ", "0 J", ["0"])).toBe(false);
     expect(answersMatch("50 J", "0 J", ["0", "zero", "no work"])).toBe(false);
+    expect(answersMatch("-16", "16", [])).toBe(false);
+    expect(answersMatch("12.002 m", "12 m", [])).toBe(false);
+    expect(answersMatch("12 and 4", "12 J", ["12"])).toBe(false);
+    expect(answersMatch("seven", "7", [])).toBe(false);
+    expect(answersMatch("4.900 N", "4.9 N", [])).toBe(false);
   });
 });

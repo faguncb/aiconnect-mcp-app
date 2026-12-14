@@ -44,4 +44,20 @@ describe("discovery routes", () => {
     expect(body.remotes[0]?.url).toBe("https://desk.example/api/mcp");
     expect(body.remotes[0]?.supportedProtocolVersions).toContain("2025-06-18");
   });
+
+  it("fails when the forwarded host is not a valid URL host", () => {
+    const request = new Request("http://localhost:3000/api/discovery/catalog", {
+      headers: {
+        "x-forwarded-host": "bad host",
+        "x-forwarded-proto": "https",
+      },
+    });
+    expect(() => catalogRoute(request)).toThrow(/Invalid URL/);
+    expect(() => cardRoute(new Request("http://localhost:3000/api/mcp/server-card", {
+      headers: {
+        "x-forwarded-host": "bad host",
+        "x-forwarded-proto": "https",
+      },
+    }))).toThrow(/Invalid URL/);
+  });
 });
