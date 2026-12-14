@@ -1,0 +1,542 @@
+:root {
+  --paper: #f6f1e7;
+  --paper-2: #fffdf8;
+  --ink: #1c2430;
+  --muted: #5c564c;
+  --line: #e4d8c6;
+  --physics: #9a3412;
+  --physics-soft: #f8e6da;
+  --algebra: #0f5c58;
+  --algebra-soft: #d9efed;
+  --focus: #0b5f8a;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    linear-gradient(180deg, rgba(255, 253, 248, 0.4), transparent 18rem),
+    var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans), "Source Sans 3", sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.55;
+}
+
+h1,
+h2,
+h3,
+.wordmark {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 560;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+h1 {
+  margin: 0.2rem 0 0.6rem;
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+}
+
+h2 {
+  margin: 2rem 0 0.6rem;
+  font-size: 1.6rem;
+}
+
+h3 {
+  margin: 0 0 0.3rem;
+  font-size: 1.2rem;
+}
+
+p {
+  margin: 0.6rem 0;
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  background: var(--ink);
+  color: var(--paper-2);
+  padding: 0.5rem 0.8rem;
+}
+
+.skip:focus {
+  top: 1rem;
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  background: var(--ink);
+  color: var(--paper-2);
+}
+
+.wordmark {
+  color: inherit;
+  text-decoration: none;
+  font-size: 1.5rem;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-left: auto;
+}
+
+.site-header nav {
+  display: flex;
+  gap: 0.9rem;
+}
+
+.site-header nav a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+
+.site-header nav a:hover {
+  border-bottom-color: #e07a3d;
+}
+
+main {
+  width: min(920px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 2.5rem 0 6rem;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.lede {
+  font-size: 1.25rem;
+  max-width: 40rem;
+}
+
+.topic-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.topic-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-height: 16rem;
+  padding: 1.3rem;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-top: 6px solid var(--physics);
+  text-decoration: none;
+}
+
+.topic-card.subject-mathematics {
+  border-top-color: var(--algebra);
+}
+
+.topic-card h2 {
+  margin: 0.2rem 0;
+}
+
+.topic-card span:last-child {
+  margin-top: auto;
+  font-weight: 700;
+}
+
+.subject-science .eyebrow,
+.topic-page.subject-science .grade-flag,
+.lesson.subject-science .grade-flag {
+  color: var(--physics);
+}
+
+.subject-mathematics .eyebrow,
+.topic-page.subject-mathematics .grade-flag,
+.lesson.subject-mathematics .grade-flag {
+  color: var(--algebra);
+}
+
+.how,
+.prompts {
+  margin-top: 2.5rem;
+}
+
+.how ol,
+.watchouts {
+  padding-left: 1.2rem;
+}
+
+.prompts ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.text-button,
+.linkish {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+
+.grade-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.2rem 0 1.5rem;
+}
+
+.grade-nav a {
+  text-decoration: none;
+  border: 1px solid var(--line);
+  background: var(--paper-2);
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+}
+
+.grade-nav a[aria-current="page"] {
+  background: var(--ink);
+  color: var(--paper-2);
+  border-color: var(--ink);
+}
+
+.lesson-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.8rem;
+}
+
+.lesson-list a {
+  display: grid;
+  gap: 0.25rem;
+  padding: 1rem 1.1rem;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  text-decoration: none;
+}
+
+.lesson-list a:hover {
+  border-color: var(--ink);
+}
+
+.grade-flag {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.crumbs {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.crumbs a {
+  color: inherit;
+}
+
+.lesson {
+  max-width: 42rem;
+  background:
+    linear-gradient(90deg, transparent 0, transparent 1.4rem, #e7c3c3 1.4rem, #e7c3c3 calc(1.4rem + 1px), transparent calc(1.4rem + 1px));
+  padding-left: 2.2rem;
+}
+
+.formula-box,
+.example,
+.practice {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  padding: 0.2rem 1rem 0.8rem;
+  margin: 0.8rem 0;
+}
+
+.formula-box ul,
+.example ol {
+  padding-left: 1.2rem;
+}
+
+.formula-box li,
+.example li,
+.practice {
+  margin: 0.7rem 0;
+}
+
+.expression {
+  display: block;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.35rem;
+}
+
+.example-answer span,
+.practice summary {
+  font-weight: 700;
+}
+
+.site-footer {
+  width: min(920px, calc(100% - 2rem));
+  margin: 0 auto 2rem;
+  color: var(--muted);
+}
+
+.ask-launcher {
+  z-index: 20;
+  border: 0;
+  background: var(--paper-2);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.ask-panel {
+  position: fixed;
+  z-index: 30;
+  top: 0;
+  right: 0;
+  width: min(100%, 28rem);
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper-2);
+  color: var(--ink);
+  border-left: 1px solid var(--line);
+  box-shadow: -16px 0 40px rgba(28, 36, 48, 0.12);
+}
+
+.ask-panel[hidden] {
+  display: none;
+}
+
+.ask-head,
+.ask-status,
+.ask-connect,
+.ask-form {
+  padding-left: 1.1rem;
+  padding-right: 1.1rem;
+}
+
+.ask-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-top: 1rem;
+}
+
+.ask-head h2 {
+  margin: 0;
+}
+
+.icon-button,
+.solid,
+.ghost {
+  font: inherit;
+  cursor: pointer;
+}
+
+.icon-button {
+  border: 0;
+  background: transparent;
+  font-size: 1.8rem;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.solid,
+.ghost {
+  border-radius: 999px;
+  padding: 0.55rem 0.9rem;
+}
+
+.solid {
+  background: var(--ink);
+  color: var(--paper-2);
+  border: 1px solid var(--ink);
+}
+
+.ghost {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.solid:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ask-log {
+  flex: 1;
+  overflow: auto;
+  padding: 0 1.1rem 1rem;
+}
+
+.ask-empty,
+.ask-status,
+.ask-connect p {
+  color: var(--muted);
+}
+
+.turn {
+  border-top: 1px solid var(--line);
+  padding: 0.8rem 0;
+}
+
+.turn-question {
+  font-weight: 700;
+}
+
+.turn-answer {
+  white-space: pre-wrap;
+}
+
+.tool-label {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.tool-cards {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.tool-cards a,
+.tool-link a,
+.turn-answer a {
+  font-weight: 700;
+}
+
+.tool-cards span,
+.tool-math span {
+  display: block;
+  color: var(--muted);
+}
+
+.tool-math strong {
+  font-family: var(--font-display), Georgia, serif;
+}
+
+.tool-ok {
+  color: var(--algebra);
+}
+
+.tool-next,
+.tool-error,
+.ask-error {
+  color: var(--physics);
+}
+
+.approval {
+  border: 1px solid var(--line);
+  padding: 0.6rem 0.8rem;
+  margin: 0.4rem 0;
+}
+
+.approval-actions,
+.ask-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.arg-list {
+  margin: 0.4rem 0;
+}
+
+.arg-list div {
+  display: grid;
+  grid-template-columns: 8rem 1fr;
+  gap: 0.4rem;
+}
+
+.arg-list dt {
+  color: var(--muted);
+}
+
+.ask-form {
+  border-top: 1px solid var(--line);
+  padding-top: 0.8rem;
+  padding-bottom: 1rem;
+}
+
+.ask-form label {
+  font-weight: 700;
+}
+
+.ask-form textarea {
+  width: 100%;
+  margin: 0.4rem 0 0.7rem;
+  padding: 0.6rem;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  resize: vertical;
+}
+
+@media (max-width: 720px) {
+  .topic-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lesson {
+    padding-left: 1.2rem;
+    background:
+      linear-gradient(90deg, transparent 0, transparent 0.4rem, #e7c3c3 0.4rem, #e7c3c3 calc(0.4rem + 1px), transparent calc(0.4rem + 1px));
+  }
+
+  body:has(.ask-panel.open) {
+    overflow: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

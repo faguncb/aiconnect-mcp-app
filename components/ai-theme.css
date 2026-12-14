@@ -1,0 +1,12 @@
+:root {
+  --aic-font: var(--font-sans), "Source Sans 3", sans-serif;
+  --aic-ink: #1c2430;
+  --aic-muted: #5c564c;
+  --aic-surface: #fffdf8;
+  --aic-ground: #f3ecdf;
+  --aic-border: #e4d8c6;
+  --aic-accent: #1c2430;
+  --aic-accent-ink: #fffdf8;
+  --aic-danger: #9a3412;
+  --aic-radius: 18px;
+}
